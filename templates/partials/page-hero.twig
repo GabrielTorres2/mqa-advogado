@@ -1,0 +1,17 @@
+{% embed 'partials/hero.twig' with {size: 'short'} %}
+    {% block decoration %}
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+            <div class="h-[320px] w-[95%] max-w-[980px] rounded-full bg-white/45 blur-[90px] md:h-[380px]"></div>
+        </div>
+    {% endblock %}
+    {% block content %}
+        <div class="relative z-[3] flex flex-col items-center gap-[22px] pb-[36px] pt-[110px] text-center md:pb-[44px] md:pt-[125px] lg:pb-[52px] lg:pt-[140px]">
+            <h1 class="font-serif text-[30px] font-bold uppercase tracking-wide text-navy-900 md:text-[38px] lg:text-[52px]">{{ title }}</h1>
+            <p class="max-w-[763px] font-body text-sm font-medium uppercase leading-[1.26] tracking-normal text-[#121212] md:text-[20px]">{{ subtitle|raw }}</p>
+            <div class="mt-2 flex items-center gap-6 md:gap-8">
+                {% include 'partials/chevron-accent.twig' with {class: 'w-10 h-16 hidden sm:block'} %}
+                {% include 'partials/button.twig' with {label: 'Entrar em Contato', to: '/contato', variant: 'navy'} %}
+            </div>
+        </div>
+    {% endblock %}
+{% endembed %}

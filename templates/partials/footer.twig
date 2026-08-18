@@ -1,0 +1,43 @@
+<footer class="bg-navy-900 text-white">
+    <div class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-6 py-16 sm:grid-cols-2 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div class="flex flex-col gap-[18px]">
+            {% include 'partials/logo.twig' with {variant: 'footer'} %}
+            <p class="max-w-[260px] text-[15px] leading-relaxed text-white/75">
+                Atuação jurídica pautada pela responsabilidade, clareza e atenção às particularidades de cada caso.
+            </p>
+        </div>
+
+        <div>
+            <p class="mb-[18px] text-[15px] font-bold uppercase tracking-wide text-gold-text">Navegação</p>
+            <nav class="flex flex-col gap-3">
+                {% for item in navItems %}
+                    <a href="{{ item.path }}" class="text-[15px] leading-snug text-white/85 hover:text-gold-400">{{ item.label }}</a>
+                {% endfor %}
+                <span class="text-[15px] leading-snug text-white/85">Política de Privacidade</span>
+            </nav>
+        </div>
+
+        <div>
+            <p class="mb-[18px] text-[15px] font-bold uppercase tracking-wide text-gold-text">Contato</p>
+            <div class="flex flex-col gap-3">
+                <a href="tel:+5511950766028" class="text-[15px] leading-snug text-white/85 hover:text-gold-400">(11) 95076-6028</a>
+                <a href="tel:+5511959708000" class="text-[15px] leading-snug text-white/85 hover:text-gold-400">(11) 95970-8000</a>
+                <a href="mailto:michel@mqaadv.com.br" class="text-[15px] leading-snug text-white/85 hover:text-gold-400">michel@mqaadv.com.br</a>
+            </div>
+        </div>
+
+        <div>
+            <p class="mb-[18px] text-[15px] font-bold uppercase tracking-wide text-gold-text">Endereço</p>
+            <div class="flex flex-col gap-3 text-[15px] leading-snug text-white/85">
+                <span>Avenida Paulista, nº 1636</span>
+                <span>Conjunto 03, Pavimento 1</span>
+                <span>Salas 103 e 105, Anexo 1828</span>
+                <span>Bela Vista — São Paulo/SP</span>
+                <span>CEP: 01310-200</span>
+            </div>
+        </div>
+    </div>
+    <div class="bg-navy-950 px-6 py-5 text-center">
+        <p class="text-[13px] text-white/60">© 2026 Michel Queiroz de Assis Advogados Associados. Todos os direitos reservados.</p>
+    </div>
+</footer>

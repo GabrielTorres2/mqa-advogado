@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description|default('') }}">
+    <link rel="icon" type="image/webp" href="/images/c5b27c7d32657570.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#030d27',
+                            900: '#04102f',
+                            800: '#0e1a3d',
+                            700: '#232c45',
+                            600: '#404c6e',
+                        },
+                        gold: {
+                            400: '#e2c090',
+                            500: '#d8ae76',
+                            600: '#c29d60',
+                            text: '#c19e71',
+                        },
+                        blueaccent: '#176fd9',
+                        cream: {
+                            300: '#e4d3ad',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['"Source Sans 3"', '"Source Sans Pro"', 'sans-serif'],
+                        body: ['"Work Sans"', '"Source Sans 3"', 'sans-serif'],
+                        serif: ['"Bluu Next"', 'Georgia', 'serif'],
+                    },
+                    boxShadow: {
+                        card: '0 20px 45px -18px rgba(4, 16, 47, 0.35)',
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="bg-white text-[#121212] font-sans antialiased overflow-x-hidden">
+    {% include 'partials/header.twig' with {transparent: currentPath == '/'} %}
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+    {% include 'partials/footer.twig' %}
+    <script src="/js/main.js" defer></script>
+</body>
+</html>

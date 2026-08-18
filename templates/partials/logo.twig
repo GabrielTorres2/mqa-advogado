@@ -1,0 +1,14 @@
+{% set variant = variant|default('card') %}
+{% if variant == 'footer' %}
+    <a href="/" class="inline-flex items-center" aria-label="MQA Advogados — página inicial">
+        <img src="/images/logo.png" alt="MQA Advogados" class="w-[110px]">
+    </a>
+{% elseif variant == 'wide' %}
+    <a href="/" class="relative flex w-full items-center justify-center bg-navy-900 px-8 py-6 md:px-10 md:py-7{% if withBorder %} border-l-[6px] border-gold-500{% endif %}" aria-label="MQA Advogados — página inicial">
+        <img src="/images/logo.png" alt="MQA Advogados" class="w-[220px] md:w-[280px]">
+    </a>
+{% else %}
+    <a href="/" class="relative flex items-center bg-navy-900 px-[20px] py-[12px] md:px-[28px] md:py-[16px]{% if withBorder %} border-l-[6px] border-gold-500{% endif %}" aria-label="MQA Advogados — página inicial">
+        <img src="/images/logo.png" alt="MQA Advogados" class="w-[120px] md:w-[160px]">
+    </a>
+{% endif %}

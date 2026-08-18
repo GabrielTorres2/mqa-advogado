@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Serve arquivos e diretórios existentes diretamente (css, images, favicon...)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Demais requisições passam pelo front controller
+RewriteRule ^ index.php [L]

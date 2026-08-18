@@ -1,0 +1,54 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+
+{% include 'partials/page-hero.twig' with {
+    title: 'Localização',
+    subtitle: 'O Michel Queiroz de Assis Advogados Associados está localizado na região central da Avenida Paulista, em São Paulo.'
+} %}
+
+<div class="container mx-auto max-w-[1200px] px-6 py-[70px] md:py-[90px]">
+    {% embed 'partials/split-section.twig' with {image: 'localizacao-sala-atendimento.png', imageAlt: 'Sala de atendimento — Localização', reverse: true} %}
+        {% block text %}
+            {% include 'partials/eyebrow.twig' with {label: 'Endereço'} %}
+            <h2>Informações completas</h2>
+
+            <div class="mb-[22px]">
+                <h4 class="mb-2.5 text-sm font-bold uppercase tracking-wide text-gold-600">Endereço</h4>
+                <p class="font-sans text-[22px] font-semibold leading-relaxed text-navy-900">
+                    Avenida Paulista, nº 1636<br>
+                    Conjunto 03, Pavimento 1<br>
+                    Salas 103 e 105, Anexo 1828<br>
+                    Bela Vista — São Paulo/SP<br>
+                    CEP: 01310-200
+                </p>
+            </div>
+
+            <div class="mb-[22px]">
+                <h4 class="mb-2.5 text-sm font-bold uppercase tracking-wide text-gold-600">Horário de Atendimento</h4>
+                <p class="font-sans text-[22px] font-semibold leading-relaxed text-navy-900">Das 9h às 18h<br>Excepcionalmente emergência - 24 horas</p>
+            </div>
+
+            <div class="mb-[22px]">
+                <h4 class="mb-2.5 text-sm font-bold uppercase tracking-wide text-gold-600">Atendimento Presencial</h4>
+                <p class="font-sans text-[22px] font-semibold leading-relaxed text-navy-900">Confirmar previamente pelos canais de contato.</p>
+            </div>
+
+            <div class="mt-7 flex flex-wrap gap-4">
+                {% include 'partials/button.twig' with {label: 'Abrir no Mapa', href: 'https://maps.google.com/?q=Avenida+Paulista,+1636,+São+Paulo', variant: 'navy-gold'} %}
+                {% include 'partials/button.twig' with {label: 'Informações de Contato', to: '/contato', variant: 'navy-gold'} %}
+            </div>
+        {% endblock %}
+    {% endembed %}
+</div>
+
+<div class="container mx-auto max-w-[1200px] px-6 pb-[70px] md:pb-[90px]">
+    <div class="text-center">
+        {% include 'partials/eyebrow.twig' with {label: 'Mapa'} %}
+    </div>
+    <div class="w-full overflow-hidden" style="aspect-ratio: 4 / 3;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.3089680290823!2d-46.663039325471175!3d-23.557344361443086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59cd5058e2c5%3A0xf46947755bb42724!2sCoworking%20Av.%20Paulista%202202%20%7C%20Go%20Paulista%201%20%7C%20Gowork!5e0!3m2!1spt-BR!2sbr!4v1787071675647!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Mapa da localização do escritório"></iframe>
+    </div>
+</div>
+
+{% endblock %}

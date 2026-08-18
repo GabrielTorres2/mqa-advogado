@@ -1,0 +1,33 @@
+{% set variant = variant|default('navy') %}
+{% set accent = accent is defined ? accent : (variant == 'navy' or variant == 'navy-gold') %}
+{% set arrow = arrow is defined ? arrow : false %}
+{% set rounded = rounded is defined ? rounded : false %}
+{% set phone = phone is defined ? phone : false %}
+{% set variantClass = variant == 'gold' ? 'bg-gold-500 text-navy-900 hover:bg-gold-400' : (variant == 'navy-gold' ? 'bg-navy-900 text-gold-text hover:bg-navy-800' : 'bg-navy-900 text-white hover:bg-navy-800') %}
+{% set btnClass = 'inline-flex items-center justify-center gap-2.5 px-[30px] py-4 text-[13px] font-bold uppercase tracking-wide transition-transform hover:-translate-y-0.5 ' ~ (rounded ? 'rounded-r-full ' : '') ~ variantClass %}
+{% set inner %}
+    {{ label }}
+    {% if arrow %}
+        <span class="ml-3 flex h-7 w-7 flex-none items-center justify-center border border-gold-text/50" aria-hidden="true">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+    {% endif %}
+{% endset %}
+<span class="inline-flex items-stretch {{ phone ? 'gap-0' : 'gap-2.5' }}">
+    {% if accent %}
+        {% if phone %}
+            <span class="flex w-14 flex-none items-center justify-center bg-gold-500 {{ rounded ? 'rounded-l-full' : '' }}" aria-hidden="true">
+                <svg class="h-4 w-4 text-navy-900" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+            </span>
+        {% else %}
+            <span class="w-[5px] flex-none bg-gold-500 {{ rounded ? 'rounded-l-full' : '' }}" aria-hidden="true"></span>
+        {% endif %}
+    {% endif %}
+    {% if to is defined %}
+        <a href="{{ to }}" class="{{ btnClass }}">{{ inner }}</a>
+    {% elseif href is defined %}
+        <a href="{{ href }}" class="{{ btnClass }}"{% if href starts with 'http' %} target="_blank" rel="noreferrer"{% endif %}>{{ inner }}</a>
+    {% else %}
+        <button type="{{ type|default('button') }}" class="{{ btnClass }}">{{ inner }}</button>
+    {% endif %}
+</span>

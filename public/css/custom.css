@@ -1,0 +1,83 @@
+/* Peças que o Tailwind (via CDN) não expressa bem em utilitários puros. */
+
+html {
+  overflow-x: hidden;
+}
+
+@font-face {
+  font-family: 'Bluu Next';
+  src: url('/fonts/BluuNext-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hero-bg {
+  background-image: url('/images/78f907d1eb0567d8.webp');
+  background-size: cover;
+  background-position: center 30%;
+  background-color: #aab4c4;
+}
+
+.hero-bg-light {
+  background-image: url('/images/e5db81038d756ea7.webp');
+  background-size: cover;
+  background-position: center 40%;
+  background-color: #c7cedb;
+}
+
+.hero-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #d8ae76 0px,
+    #d8ae76 3px,
+    transparent 3px,
+    transparent 18px
+  );
+  -webkit-mask-image: linear-gradient(-45deg, black 40%, transparent 75%);
+  mask-image: linear-gradient(-45deg, black 40%, transparent 75%);
+}
+
+.framed-shadow::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  width: 100%;
+  height: 100%;
+  background: #d8ae76;
+  z-index: 0;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: #d8ae76;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 767px) {
+  #site-nav {
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  #site-nav.is-open {
+    transform: translateX(0);
+  }
+}

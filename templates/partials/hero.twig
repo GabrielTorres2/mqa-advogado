@@ -1,0 +1,9 @@
+{% set sizeClass = size == 'tall' ? 'min-h-[560px] md:min-h-[620px] lg:min-h-[780px]' : 'min-h-[380px] md:min-h-[430px] lg:min-h-[520px]' %}
+{% set bgClass = size == 'tall' ? 'hero-bg' : 'hero-bg-light' %}
+<div class="{{ bgClass }} relative overflow-x-clip {{ sizeClass }}">
+    <span class="hero-stripes pointer-events-none absolute right-0 top-0 h-[220px] w-[220px] opacity-85" aria-hidden="true"></span>
+    {% block decoration %}{% endblock %}
+    <div class="relative z-[2] mx-auto max-w-[1240px] px-6">
+        {% block content %}{% endblock %}
+    </div>
+</div>

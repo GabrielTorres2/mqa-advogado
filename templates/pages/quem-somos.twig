@@ -1,0 +1,113 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+
+{% include 'partials/page-hero.twig' with {
+    title: 'Quem Somos',
+    subtitle: 'Atendimento jurídico para pessoas físicas, com análise cuidadosa, comunicação clara e acompanhamento responsável.'
+} %}
+
+<div class="container mx-auto max-w-[1200px] px-6">
+    {% embed 'partials/split-section.twig' with {image: 'c26008d9d1da98fd.webp', imageAlt: 'Sala de atendimento do escritório', reverse: true} %}
+        {% block text %}
+            {% include 'partials/eyebrow.twig' with {label: 'Sobre o Escritório'} %}
+            <h2>Cada demanda possui um contexto próprio.</h2>
+            <p>
+                Questões jurídicas frequentemente envolvem decisões importantes para a vida pessoal, familiar, profissional
+                ou patrimonial de uma pessoa. Por isso, o escritório procura construir um atendimento baseado na escuta, na
+                análise dos documentos e na compreensão das particularidades de cada situação.
+            </p>
+            <p>
+                A atuação jurídica é conduzida com seriedade, ética profissional e respeito ao cliente, mantendo uma
+                comunicação clara ao longo do atendimento.
+            </p>
+            {% include 'partials/button.twig' with {label: 'Conheça o Escritório', to: '/contato', variant: 'navy-gold', arrow: true} %}
+        {% endblock %}
+    {% endembed %}
+</div>
+
+<div class="container mx-auto max-w-[1200px] px-6">
+    {% embed 'partials/split-section.twig' with {image: 'fddd31c95ff99f5c.webp', imageAlt: 'Propósito do escritório'} %}
+        {% block text %}
+            {% include 'partials/eyebrow.twig' with {label: 'Propósito'} %}
+            <h2>Nosso propósito</h2>
+            <p>
+                Oferecer orientação e atuação jurídica responsável, ajudando o cliente a compreender sua situação e os
+                caminhos disponíveis dentro da legislação aplicável.
+            </p>
+            {% include 'partials/button.twig' with {label: 'Conheça o Escritório', to: '/contato', variant: 'navy-gold', arrow: true} %}
+        {% endblock %}
+    {% endembed %}
+</div>
+
+<div class="container mx-auto max-w-[1200px] px-6">
+    {% embed 'partials/split-section.twig' with {image: '742201b8f16ba057.webp', imageAlt: 'Princípios do escritório', reverse: true} %}
+        {% block text %}
+            {% include 'partials/eyebrow.twig' with {label: 'Princípios'} %}
+            <h2>Princípios</h2>
+            <div class="flex flex-col gap-[26px]">
+                <div>
+                    <h3 class="mb-2 flex items-center gap-2.5 text-[19px] font-bold text-navy-900"><span class="text-gold-600" aria-hidden="true">✓</span>Ética profissional</h3>
+                    <p class="text-[15px] leading-relaxed text-[#5b6270]">Respeito às normas que regulam o exercício da advocacia e às responsabilidades da profissão.</p>
+                </div>
+                <div>
+                    <h3 class="mb-2 flex items-center gap-2.5 text-[19px] font-bold text-navy-900"><span class="text-gold-600" aria-hidden="true">✓</span>Clareza</h3>
+                    <p class="text-[15px] leading-relaxed text-[#5b6270]">Comunicação objetiva e acessível durante o atendimento.</p>
+                </div>
+                <div>
+                    <h3 class="mb-2 flex items-center gap-2.5 text-[19px] font-bold text-navy-900"><span class="text-gold-600" aria-hidden="true">✓</span>Responsabilidade</h3>
+                    <p class="text-[15px] leading-relaxed text-[#5b6270]">Análise cuidadosa das informações antes da definição de qualquer medida.</p>
+                </div>
+                <div>
+                    <h3 class="mb-2 flex items-center gap-2.5 text-[19px] font-bold text-navy-900"><span class="text-gold-600" aria-hidden="true">✓</span>Respeito</h3>
+                    <p class="text-[15px] leading-relaxed text-[#5b6270]">Atendimento humano, profissional e atento às particularidades de cada pessoa.</p>
+                </div>
+                <div>
+                    <h3 class="mb-2 flex items-center gap-2.5 text-[19px] font-bold text-navy-900"><span class="text-gold-600" aria-hidden="true">✓</span>Confidencialidade</h3>
+                    <p class="text-[15px] leading-relaxed text-[#5b6270]">Preservação das informações e documentos compartilhados durante o atendimento.</p>
+                </div>
+            </div>
+        {% endblock %}
+    {% endembed %}
+</div>
+
+<div class="relative bg-navy-900 py-[70px] md:py-[90px] md:bg-[linear-gradient(90deg,#e4d3ad_0%,#e4d3ad_42%,#04102f_42%,#04102f_100%)]">
+    <div class="mx-auto grid max-w-[1240px] grid-cols-1 gap-12 px-6 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-[60px]">
+        <div>
+            <img src="/images/6ecfadedb59544cb.webp" alt="Equipe do escritório" loading="lazy" class="block w-full shadow-card">
+        </div>
+        <div class="[&_h2]:mb-[18px] [&_h2]:font-sans [&_h2]:text-[28px] [&_h2]:font-bold [&_h2]:text-white md:[&_h2]:text-[36px]">
+            {% include 'partials/eyebrow.twig' with {label: 'Equipe', light: true} %}
+            <h2>Conheça a equipe do escritório</h2>
+            <p class="text-[17px] font-bold text-gold-400">Michel Queiroz de Assis</p>
+            <p class="my-[10px] mb-[22px] text-[15px] leading-relaxed text-white/85">
+                Advogado e integrante do Michel Queiroz de Assis Advogados Associados, com atuação voltada ao atendimento e
+                acompanhamento de demandas jurídicas nas áreas atendidas pelo escritório.
+            </p>
+            <p class="mb-[22px] text-sm text-white/70">OAB/SP nº [PREENCHER]</p>
+            <ul class="mb-7 flex flex-col gap-2 text-sm text-white/75">
+                <li>* Formação:</li>
+                <li>* Instituição de ensino:</li>
+                <li>* Pós-graduações:</li>
+                <li>* Cursos:</li>
+                <li>* Áreas de maior atuação:</li>
+                <li>* Tempo de experiência:</li>
+                <li>* Idiomas:</li>
+                <li>* Participação em comissões ou instituições jurídicas:</li>
+            </ul>
+            {% include 'partials/button.twig' with {label: 'Fale Conosco', to: '/contato', variant: 'gold'} %}
+        </div>
+    </div>
+</div>
+
+<div class="bg-navy-900 px-6 py-14">
+    <div class="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-6">
+        <h2 class="max-w-[520px] font-sans text-xl font-extrabold uppercase leading-snug text-white md:text-[26px]">Conheça as áreas atendidas pelo escritório.</h2>
+        <div class="flex flex-col gap-3.5">
+            {% include 'partials/button.twig' with {label: 'Áreas de Atuação', to: '/areas-de-atuacao', variant: 'gold', accent: false} %}
+            {% include 'partials/button.twig' with {label: 'Fale Conosco', to: '/contato', variant: 'gold', accent: false} %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

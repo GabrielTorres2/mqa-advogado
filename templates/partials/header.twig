@@ -1,0 +1,26 @@
+<header class="absolute inset-x-0 top-0 z-40">
+    <div class="mx-auto flex max-w-[1000px] items-center gap-0 px-6 pt-7">
+        <span class="mr-3.5 h-0 w-0 flex-none border-x-[6px] border-t-[8px] border-x-transparent border-t-white"></span>
+        <span class="h-px flex-1 bg-white/85"></span>
+    </div>
+    <div class="mx-auto flex max-w-[1240px] items-stretch px-6">
+        <div class="flex w-full items-center">
+            {% if not transparent %}
+                <span class="flex-none">{% include 'partials/logo.twig' with {variant: 'card'} %}</span>
+            {% endif %}
+
+            <nav id="site-nav" class="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-7 bg-navy-900 md:static md:flex md:translate-x-0 md:flex-row md:items-center md:gap-8 md:bg-transparent{% if not transparent %} md:pl-10{% else %} md:pt-[30px]{% endif %}">
+                <button class="absolute right-6 top-6 text-3xl leading-none text-white md:hidden" type="button" aria-label="Fechar menu" data-nav-close>×</button>
+                {% for item in navItems %}
+                    <a href="{{ item.path }}" class="nav-link font-sans text-xl font-semibold uppercase tracking-wide text-white md:text-[13px] md:tracking-[0.06em]{% if item.path == currentPath %} is-active text-gold-400{% endif %}">{{ item.label }}</a>
+                {% endfor %}
+            </nav>
+
+            <button class="ml-auto flex flex-col gap-[5px] p-2.5 md:hidden" type="button" aria-label="Abrir menu" data-nav-open>
+                <span class="block h-0.5 w-[26px] bg-white"></span>
+                <span class="block h-0.5 w-[26px] bg-white"></span>
+                <span class="block h-0.5 w-[26px] bg-white"></span>
+            </button>
+        </div>
+    </div>
+</header>

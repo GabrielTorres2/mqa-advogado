@@ -1,0 +1,9 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+<div class="px-6 pb-32 pt-[220px] text-center">
+    <h1 class="mb-4 font-serif text-[48px] text-navy-900">Página não encontrada</h1>
+    <p class="mb-6 text-[#5b6270]">A página que você procura não existe ou foi movida.</p>
+    {% include 'partials/button.twig' with {label: 'Voltar ao início', to: '/', variant: 'gold'} %}
+</div>
+{% endblock %}

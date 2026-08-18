@@ -1,0 +1,12 @@
+<div class="framed-shadow relative w-full">
+    {% if iframeSrc %}
+        <iframe src="{{ iframeSrc }}" title="{{ alt }}" width="100%" height="100%" style="border:0;" class="relative z-[1] block aspect-[4/3] w-full" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    {% else %}
+        <img src="/images/{{ src }}" alt="{{ alt }}" loading="lazy" class="relative z-[1] block h-full w-full object-cover">
+    {% endif %}
+    {% if chevron|default(true) %}
+        <span class="absolute -left-6 top-1/2 z-[2] hidden -translate-y-1/2 md:block" aria-hidden="true">
+            {% include 'partials/chevron-accent.twig' with {class: 'w-9 h-14 drop-shadow'} %}
+        </span>
+    {% endif %}
+</div>

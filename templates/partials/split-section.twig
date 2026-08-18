@@ -1,0 +1,10 @@
+{% set imageOrder = reverse ? 'order-2' : 'order-1' %}
+{% set textOrder = reverse ? 'order-1' : 'order-2' %}
+<div class="grid grid-cols-1 items-center gap-12 py-14 md:grid-cols-2 md:gap-20 md:py-[90px]">
+    <div class="{{ imageOrder }} md:{{ reverse ? 'order-2 pl-2.5' : 'order-1 pr-2.5' }}">
+        {% include 'partials/framed-image.twig' with {src: image, alt: imageAlt, iframeSrc: iframeSrc|default(null)} %}
+    </div>
+    <div class="{{ textOrder }} md:{{ reverse ? 'order-1' : 'order-2' }} [&_h2]:font-sans [&_h2]:text-[28px] [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-navy-900 [&_h2]:mb-6 md:[&_h2]:text-[38px] [&_p]:font-body [&_p]:text-[17px] [&_p]:leading-relaxed [&_p]:text-[#5b6270] [&_p]:mb-[18px]">
+        {% block text %}{% endblock %}
+    </div>
+</div>

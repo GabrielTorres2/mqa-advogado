@@ -1,0 +1,52 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+
+{% include 'partials/page-hero.twig' with {
+    title: 'Áreas de Atuação',
+    subtitle: 'Orientação jurídica para diferentes situações.<br>O escritório atua em diferentes áreas do Direito, oferecendo<br>atendimento conforme as particularidades de cada demanda.<br>Conheça abaixo os principais campos de atuação.'
+} %}
+
+<div class="container mx-auto max-w-[1200px] px-6">
+    {% for area in practiceAreas %}
+        <div class="py-10 md:py-[70px] [&_h2]:mb-4 [&_h2]:font-sans [&_h2]:text-[26px] [&_h2]:font-bold [&_h2]:text-navy-900 md:[&_h2]:text-[34px]">
+            {% embed 'partials/split-section.twig' with {image: area.image, imageAlt: area.title, reverse: loop.index0 is even} %}
+                {% block text %}
+                    {% include 'partials/eyebrow.twig' with {label: 'Áreas de Atuação'} %}
+                    <h2>{{ area.title }}</h2>
+                    <p>{{ area.description }}</p>
+                    <p class="mb-3.5 text-[17px] font-bold text-navy-900">Assuntos que podem ser apresentados:</p>
+                    <ul class="flex flex-col gap-2.5">
+                        {% for topic in area.topics %}
+                            <li class="flex items-start gap-2.5 text-[15px] font-semibold text-navy-900">
+                                <span class="text-gold-600" aria-hidden="true">✓</span>{{ topic }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endblock %}
+            {% endembed %}
+        </div>
+        {% if not loop.last %}
+            <div class="text-center text-xl text-gold-500" aria-hidden="true">✳</div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr]">
+    <div class="bg-navy-900 px-7 py-12 md:px-[60px] md:py-[70px]">
+        <h2 class="mb-[18px] max-w-[480px] font-sans text-2xl font-extrabold uppercase leading-snug text-white md:text-[30px]">Deseja obter informações sobre o atendimento em uma dessas áreas?</h2>
+        <p class="mb-[30px] max-w-[460px] text-base text-white/80">Utilize os canais de contato do escritório para apresentar sua solicitação inicial.</p>
+        {% include 'partials/button.twig' with {label: 'Informações de Contato', to: '/contato', variant: 'gold'} %}
+    </div>
+    <div class="flex items-center bg-gold-500 px-7 py-12 md:px-[60px] md:py-[70px]">
+        <div class="bg-navy-900 p-7 text-white">
+            <h3 class="mb-2.5 text-lg font-bold text-gold-400">Aviso</h3>
+            <p class="text-sm leading-relaxed text-white/85">
+                O conteúdo desta página possui caráter exclusivamente informativo e não substitui a análise individualizada
+                de uma situação concreta.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
